@@ -1,6 +1,7 @@
 Before starting, make sure you accomplish the following requisites:
 
-- Your compiled flash file ( **.swf* ) is served via *http://* protocol and not by *file://*. This means that, if you're debugging your flash file from your browser by double click it, it won't allow you to use sockets; Flash security policies won't allow a local (*file://* protocol) file to access the internet. To test your swf in a browser, you'll have to upload it on an http server and test it.
+- Your compiled flash file ( **.swf* ) is served via *http://* protocol and not by *file://*; Flash security policies won't allow a local (*file://* protocol) file to access the internet. To test your swf in a browser, you'll have to upload it on an http server and test it.
+  - Some tools (like `FlashDevelop`) do serve these files with `http` when running within the IDE.
 
 ## Problem
 
