@@ -52,7 +52,8 @@ Now, you've to change your client's code to download that policy file from the s
 var client = Network.registerSession(NetworkMode.CLIENT, {
   ip: server_ip,
   port: 8888,
-  flash_policy_file_url: 'http://127.0.0.1:9696/crossdomain.xml' // The `/crossdomain.xml` is important! Don't omit it!
+  // The `/crossdomain.xml` is important! Don't omit it!
+  flash_policy_file_url: 'http://127.0.0.1:9696/crossdomain.xml'
 });
 client.start();
 ````
