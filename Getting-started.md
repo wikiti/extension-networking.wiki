@@ -1,3 +1,11 @@
+## Introduction
+
+The structure followed by this library is quite classic, following this diagram:
+
+![](https://raw.githubusercontent.com/wikiti/extension-networking/master/dev/diagram.png)
+
+Basically, a network can have multiple sessions. Each session will consist of one (intermediate) server and multiple clients. Just create some sessions, and some events, and you are ready to go!
+
 ## Examples
 
 There are some example projects on the [examples](../tree/master/examples) folder. **FEAR NOT!** The [basic-example](../tree/master/examples/basic-example) has only one haxe file with a few lines of simple code.
