@@ -40,7 +40,11 @@ import networking.utils.NetworkMode;
 
 // ...
 
-var server = Network.registerSession(NetworkMode.SERVER, { ip: '0.0.0.0', port: 8888, max_connections: 4 });
+var server = Network.registerSession(NetworkMode.SERVER, {
+  ip: '0.0.0.0',
+  port: 8888,
+  max_connections: 4
+});
 server.start();
 ```
 
@@ -79,7 +83,7 @@ server.send({ message: 'Global message!', verb: 'test' });
 To notify only the first client:
 
 ```haxe
-server.clients[0].send({ message: 'Pst! This is a secret between you and me!', verb: 'test' })
+server.clients[0].send({ message: 'Pst! This is a secret', verb: 'test' })
 ```
 
 Now, after that, it's time to add some events to handle messages. For example, to send information to a client after it has connected:
