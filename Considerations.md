@@ -14,7 +14,7 @@ Please, take in mind the following considerations before programming anything:
 
 ## Unsupported/untested platforms
 
-- *android*: **Not tested**. Should work in client mode.
-- *html5*: **Not supported**; HTML5 sockets connects via *WebSockets*, which are *"not"* compatible with TCP sockets in the current implementation.
+- android: **Not tested**. Should work in client mode.
+- html5: **Not supported**; HTML5 sockets connects via *WebSockets*, which are *"not"* compatible with TCP sockets in the current implementation.
 
 If you need support for one platform that's unsupported, please [create an issue](https://github.com/wikiti/extension-networking/issues/new).
