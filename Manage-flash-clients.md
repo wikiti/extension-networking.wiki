@@ -28,7 +28,7 @@ var server = Network.registerSession(NetworkMode.SERVER, {
   ip: '0.0.0.0',
   port: 8888,
   max_connections: 4,
-  flash_policy_file_port: 9696
+  flash_policy_file_port: 9696 // Different than `port`!
 });
 server.start();
 ````
@@ -39,20 +39,20 @@ Now, you've to change your client's code to download that policy file from the s
 var client = Network.registerSession(NetworkMode.CLIENT, {
   ip: server_ip,
   port: 8888,
-  policy_file_url: 'http://127.0.0.1:9696'
+  flash_policy_file_url: 'http://127.0.0.1:9696'
 });
 client.start();
 ````
 
 ## C) Setup a policy file server
 
-You may want to setup a policy file server according to [this article](http://www.adobe.com/devnet/flashplayer/articles/socket_policy_files.html). After setting and running your flash policy server, change your client's code, adding the `policy_file_url` parameter:
+If you want to have full access to policy files, you may want to setup a policy file server according to [this article](http://www.adobe.com/devnet/flashplayer/articles/socket_policy_files.html) instead of using our server. After setting and running your flash policy server, change your client's code, adding the `flash_policy_file_url` parameter:
 
 ````hx
 var client = Network.registerSession(NetworkMode.CLIENT, {
   ip: server_ip,
   port: 8888,
-  policy_file_url: 'http://server_ip:port/crossdomain.xml'
+  flash_policy_file_url: 'http://server_ip:port/crossdomain.xml'
 });
 client.start();
 ````
