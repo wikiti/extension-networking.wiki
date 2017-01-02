@@ -4,7 +4,7 @@ Please, take in mind the following considerations before programming anything:
 - Currently, only TCP sockets are supported.
 - Server mode is only available in native targets (*hxcpp* and *neko*).
 - Messages are limited to a size of 65535 bytes (16-bit unsigned integer).
-- Flash clients needs some extra configuration. Please, check [Manage flash clients].
+- Flash clients needs some extra configuration. Please, check [[Manage flash clients]].
 
 ## Supported platforms
 
