@@ -94,9 +94,21 @@ For more complex situations, we encourage you to use raw event handling (with `a
 If you want (or need) to handle multiple connections at once, you can use as many sessions as you wish. For example, to handle 2 servers and a client at the same time:
 
 ```haxe
-var server1 = Network.registerSession(NetworkMode.SERVER, { ip: '0.0.0.0', port: 8888, max_connections: 4 });
-var server2 = Network.registerSession(NetworkMode.SERVER, { ip: '0.0.0.0', port: 8889, max_connections: 4 });
-var client1 = Network.registerSession(NetworkMode.CLIENT, { ip: '89.73.42.3', port: 7777 });
+var server1 = Network.registerSession(NetworkMode.SERVER, {
+  ip: '0.0.0.0',
+  port: 8888,
+  max_connections: 4
+});
+var server2 = Network.registerSession(NetworkMode.SERVER, {
+  ip: '0.0.0.0',
+  port: 8889,
+  max_connections: 4
+});
+
+var client1 = Network.registerSession(NetworkMode.CLIENT, {
+  ip: '89.73.42.3',
+  port: 7777
+});
 
 server1.start();
 server2.start();
