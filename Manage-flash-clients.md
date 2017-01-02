@@ -21,7 +21,20 @@ If you're developing a local application, you may not need to do anything at all
 
 ### B) Let `extension-networking` handle it
 
-We've created a [small server](..../tree/master/src/networking/sessions/server/FlashPolicyServer.hx) to manage policy files servings. Just use the `flash_policy_file_port` parameter on the server side of your application to allow flash clients to connect:
+We've created a [small server](..../tree/master/src/networking/sessions/server/FlashPolicyServer.hx) to manage policy files servings. This is the HTTP response for all requests from that server:
+
+````xml
+HTTP/1.1 200 OK
+Content-Type: text/xml
+
+<cross-domain-policy>
+  <site-control permitted-cross-domain-policies="master-only"/>
+  <allow-access-from domain="*" to-ports="*" />
+</cross-domain-policy>
+````
+
+
+To add flash support to your server, just use the `flash_policy_file_port` parameter on the server side of your application to allow flash clients to connect:
 
 ````hx
 var server = Network.registerSession(NetworkMode.SERVER, {
@@ -39,7 +52,7 @@ Now, you've to change your client's code to download that policy file from the s
 var client = Network.registerSession(NetworkMode.CLIENT, {
   ip: server_ip,
   port: 8888,
-  flash_policy_file_url: 'http://127.0.0.1:9696'
+  flash_policy_file_url: 'http://127.0.0.1:9696/crossdomain.xml' // The `/crossdomain.xml` is important! Don't omit it!
 });
 client.start();
 ````
