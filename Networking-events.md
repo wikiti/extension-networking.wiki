@@ -54,3 +54,8 @@ As stated before, this library is based on events and *event-drive programming*.
 
 - **Server:** A client tried to connect to the server, which is full.
 - **Client:** The client tried to connect to a full server.
+
+## SECURITY_ERROR
+
+- **Server:** Something went wrong while creating a policy file server.
+- **Client:** Unused.
