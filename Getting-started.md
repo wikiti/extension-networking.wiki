@@ -68,7 +68,10 @@ var server_ip = '127.0.0.1';
 // You can also use host names:
 // var server_ip = 'www.example.com';
 
-var client = Network.registerSession(NetworkMode.CLIENT, { ip: server_ip, port: 8888 });
+var client = Network.registerSession(NetworkMode.CLIENT, {
+  ip: server_ip,
+  port: 8888
+});
 client.start();
 ```
 
@@ -97,8 +100,8 @@ server.clients[0].send({ message: 'Pst! This is a secret', verb: 'test' })
 Now, after that, it's time to add some events to handle messages. For example, to send information to a client after it has connected:
 
 ```haxe
-server.addEventListener(NetworkEvent.CONNECTED, function(event: NetworkEvent) {
-  var connected_client = event.client();
+server.addEventListener(NetworkEvent.CONNECTED, function(e: NetworkEvent) {
+  var connected_client = e.client();
   connected_client.send({ message: 'Welcome to the server!', verb: 'test });
 });
 ```
@@ -106,8 +109,8 @@ server.addEventListener(NetworkEvent.CONNECTED, function(event: NetworkEvent) {
 To process the data recieved by the server:
 
 ```haxe
-client.addEventListener(NetworkEvent.MESSAGE_RECEIVED, function(event: NetworkEvent) {
-  trace(event.data.message); // Hello world!
+client.addEventListener(NetworkEvent.MESSAGE_RECEIVED, function(e: NetworkEvent) {
+  trace(e.data.message); // Hello world!
 });
 ```
 
@@ -117,8 +120,8 @@ To disconnect a client from the server:
 
 ```haxe
 // Disconnect the client right after it's connected.
-server.addEventListener(NetworkEvent.CONNECTED, function(event: NetworkEvent) {
-  server.disconnectClient(event.client);
+server.addEventListener(NetworkEvent.CONNECTED, function(e: NetworkEvent) {
+  server.disconnectClient(e.client);
 });
 
 // You can also type something like this:
