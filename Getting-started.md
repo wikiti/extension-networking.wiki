@@ -160,7 +160,7 @@ Network.destroySession(server);
 
 You'll probably don't want to reuse sessions; just create a new one if you need it, and destroy the old one.
 
-More information about events on the [[Events]] section.
+More information about events on the [[Networking events]] section.
 
 ### Identifiers
 
