@@ -182,4 +182,4 @@ client.uuid;
 client.server.uuid;
 ```
 
-If you want to use your own identifiers (for example, loading them from a file), see the *Parameters for sessions* section.
+If you want to use your own identifiers (for example, loading them from a file), see [[Parameters for sessions]].
