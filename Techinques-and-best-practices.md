@@ -10,7 +10,7 @@ server.addEventListener(NetworkEvent.MESSAGE_RECIEVED, function(e: NetworkEvent)
     case 'send_message':
       trace(e.data.str);
     case 'give_me_a_puppy':
-      event.client.send({ name: e.data.name, age: 2, breed: 'Dalmatian' });
+      e.client.send({ name: e.data.name, age: 2, breed: 'Dalmatian' });
   }
 });
 ```
@@ -55,9 +55,9 @@ server.send({ verb: "say_hi", to: "world" });
 ```
 
 ```haxe
-client.addEventListener(NetworkEvent.MESSAGE_RECIEVED, function(event: NetworkEvent) {
-  if(event.verb == "say_hi") {
-    trace('Hello, ${event.data.to}!');
+client.addEventListener(NetworkEvent.MESSAGE_RECIEVED, function(e: NetworkEvent) {
+  if(e.verb == "say_hi") {
+    trace('Hello, ${e.data.to}!');
   }
 });
 ```
@@ -76,16 +76,16 @@ server.on("respond", function(data: Dynamic) {
 });
 ```
 
-If you need to check who the sender is, use an extra parameter called `event`, which will contain information about the network event.
+If you need to check who the sender is, use an extra parameter of type `NetworkEvent`, which will contain information about the network event.
 
 ```haxe
-session.on("verb", function(data: Dynamic, event: NetworkEvent) {
-  trace(event.data); // { verb: 'verb', value: 'test', etc: 'etc' }
-  trace(event.sender); // { uuid: '...', active: true }
+session.on("verb", function(data: Dynamic, e: NetworkEvent) {
+  trace(e.data); // { verb: 'verb', value: 'test', etc: 'etc' }
+  trace(e.sender); // { uuid: '...', active: true }
 });
 ```
 
-`event` argument is available for callbacks in both server and client mode.
+This argument is available for callbacks in both server and client mode.
 
 For more complex situations, we encourage you to use raw event handling (with `addEventListeners`) instead of these quick shortcuts.
 
