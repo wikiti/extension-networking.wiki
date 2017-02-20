@@ -138,7 +138,7 @@ To disconnect from a server:
 
 ```haxe
 // Disconnect from the server right after it's connected.
-client.addEventListener(NetworkEvent.CONNECTED, function(event: NetworkEvent) {
+client.addEventListener(NetworkEvent.CONNECTED, function(e: NetworkEvent) {
   client.disconnectClient();
   // or `Network.destroySession(client)` to destroy the session.
 });
@@ -160,7 +160,7 @@ Network.destroySession(server);
 
 You'll probably don't want to reuse sessions; just create a new one if you need it, and destroy the old one.
 
-More information about events on the [Events](#events) section.
+More information about events on the [[Events]] section.
 
 ### Identifiers
 
