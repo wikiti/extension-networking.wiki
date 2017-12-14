@@ -40,7 +40,7 @@ To include *backtraces*, use `network_logging_with_backtrace` instead:
 
 ### Registering sessions
 
-To register a sessión as a server listening to the port `8888` to all interfaces, use:
+To register a session as a server listening to the port `8888` to all interfaces, use:
 
 ```haxe
 import networking.Network;
