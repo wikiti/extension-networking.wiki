@@ -110,7 +110,7 @@ To process the data recieved by the server:
 
 ```haxe
 client.addEventListener(NetworkEvent.MESSAGE_RECEIVED, function(e: NetworkEvent) {
-  trace(e.data.message); // Hello world!
+  trace(e.data.message); // Welcome to the server!
 });
 ```
 
